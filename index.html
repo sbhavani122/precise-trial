@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRECISE Trial — Precision Resuscitation With Crystalloids in Sepsis</title>
+  <style>
+    :root {
+      --navy: #0d2340;
+      --blue: #1a5276;
+      --accent: #2e86c1;
+      --light-blue: #d6eaf8;
+      --teal: #1abc9c;
+      --light-gray: #f4f6f9;
+      --mid-gray: #dde3ea;
+      --text: #1c2833;
+      --muted: #5d6d7e;
+      --white: #ffffff;
+      --radius: 10px;
+      --shadow: 0 2px 16px rgba(13,35,64,0.10);
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--light-gray);
+      line-height: 1.7;
+    }
+ 
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      padding: 0;
+    }
+ 
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 24px 50px;
+    }
+ 
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+ 
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+ 
+    .badge-protocol {
+      background: var(--teal);
+      color: var(--white);
+    }
+ 
+    .badge-rct {
+      background: rgba(255,255,255,0.18);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+ 
+    .badge-ml {
+      background: #8e44ad;
+      color: var(--white);
+    }
+ 
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+ 
+    header h1 span {
+      color: #7ecff5;
+    }
+ 
+    .header-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+ 
+    .header-meta {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+ 
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+ 
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+    }
+ 
+    .meta-value {
+      font-size: 0.95rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+ 
+    .meta-value a {
+      color: #7ecff5;
+      text-decoration: none;
+    }
+ 
+    .meta-value a:hover { text-decoration: underline; }
+ 
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+ 
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+ 
+    .nav-inner::-webkit-scrollbar { display: none; }
+ 
+    nav a {
+      display: block;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      padding: 14px 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+ 
+    nav a:hover, nav a.active {
+      color: var(--white);
+      border-bottom-color: var(--teal);
+    }
+ 
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+ 
+    section {
+      margin-bottom: 56px;
+      scroll-margin-top: 64px;
+    }
+ 
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--mid-gray);
+    }
+ 
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+ 
+    p { margin-bottom: 14px; color: #2c3e50; }
+    p:last-child { margin-bottom: 0; }
+ 
+    /* ── SUMMARY CARDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 0;
+    }
+ 
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      border-top: 4px solid var(--accent);
+    }
+ 
+    .card.teal { border-top-color: var(--teal); }
+    .card.purple { border-top-color: #8e44ad; }
+    .card.orange { border-top-color: #e67e22; }
+ 
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+ 
+    .card h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+ 
+    .card p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0;
+    }
+ 
+    /* ── CONTENT BOXES ── */
+    .content-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 32px;
+      margin-bottom: 20px;
+    }
+ 
+    .content-box h3 {
+      margin-top: 0;
+    }
+ 
+    /* ── INFO GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+ 
+    @media (max-width: 650px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+ 
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--light-blue);
+      border-left: 5px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+ 
+    .highlight-box p {
+      color: var(--navy);
+      margin: 0;
+    }
+ 
+    /* ── OUTCOMES ── */
+    .outcome-primary {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+ 
+    .outcome-primary .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+ 
+    .outcome-primary h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+ 
+    .outcome-primary p {
+      color: rgba(255,255,255,0.85);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+ 
+    .secondary-outcomes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+ 
+    .secondary-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+ 
+    .secondary-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--light-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+ 
+    .secondary-item p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin: 0;
+      font-weight: 500;
+    }
+ 
+    /* ── FLOW DIAGRAM ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+ 
+    .flow-step {
+      background: var(--white);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+ 
+    .flow-step h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+ 
+    .flow-step p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+ 
+    .flow-arrow {
+      font-size: 1.4rem;
+      color: var(--accent);
+      padding: 4px 0;
+    }
+ 
+    .flow-split {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      max-width: 720px;
+      position: relative;
+    }
+ 
+    .flow-split::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: var(--mid-gray);
+    }
+ 
+    .flow-arm {
+      flex: 1;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      text-align: center;
+    }
+ 
+    .flow-arm.intervention { border-top: 4px solid var(--teal); }
+    .flow-arm.control { border-top: 4px solid var(--muted); }
+ 
+    .flow-arm h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .flow-arm.intervention h4 { color: #148f77; }
+    .flow-arm.control h4 { color: var(--muted); }
+    .flow-arm p { font-size: 0.83rem; color: var(--muted); margin: 0; }
+ 
+    /* ── TEAM / HOSPITALS ── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+ 
+    .tag {
+      background: var(--light-blue);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+ 
+    /* ── CITATION ── */
+    .citation-box {
+      background: #f0f3f7;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      font-family: 'Georgia', serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+ 
+    .citation-box strong { color: var(--navy); }
+ 
+    /* ── LINKS ── */
+    .link-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+ 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+ 
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+ 
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+ 
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--mid-gray);
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+    }
+ 
+    footer a { color: rgba(255,255,255,0.75); }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .header-inner { padding: 40px 18px 36px; }
+      .content-box { padding: 22px 18px; }
+      .outcome-primary { padding: 22px 20px; }
+      main { padding: 30px 16px 60px; }
+      .flow-split { flex-direction: column; }
+      .flow-split::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="badge-row">
+      <span class="badge badge-protocol">Trial Protocol</span>
+      <span class="badge badge-rct">Pragmatic RCT</span>
+      <span class="badge badge-ml">Machine Learning</span>
+    </div>
+    <h1><span>PRECISE</span> Trial</h1>
+    <p class="header-subtitle">
+      Precision Resuscitation With Crystalloids in Sepsis — a multihospital randomized clinical trial
+      using machine learning to identify sepsis patients most likely to benefit from balanced crystalloids.
+    </p>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Published</span>
+        <span class="meta-value">September 3, 2024</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Journal</span>
+        <span class="meta-value">JAMA Network Open</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">PMID</span>
+        <span class="meta-value"><a href="https://pubmed.ncbi.nlm.nih.gov/39292459/" target="_blank">39292459</a></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Trial Registry</span>
+        <span class="meta-value"><a href="https://clinicaltrials.gov/study/NCT06253585" target="_blank">NCT06253585</a></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">DOI</span>
+        <span class="meta-value"><a href="https://doi.org/10.1001/jamanetworkopen.2024.34197" target="_blank">10.1001/jamanetworkopen.2024.34197</a></span>
+      </div>
+    </div>
+  </div>
+</header>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#background">Background</a>
+    <a href="#design">Study Design</a>
+    <a href="#intervention">Intervention</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#sites">Sites &amp; Team</a>
+    <a href="#citation">Citation</a>
+  </div>
+</nav>
+ 
+<!-- MAIN -->
+<main>
+ 
+  <!-- OVERVIEW CARDS -->
+  <section id="overview">
+    <h2>At a Glance</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#127973;</div>
+        <h3>Sites</h3>
+        <p>6 Hospitals — Emory Healthcare System</p>
+      </div>
+      <div class="card teal">
+        <div class="card-icon">&#9879;&#65039;</div>
+        <h3>Design</h3>
+        <p>Parallel-group, Single-blind, Pragmatic RCT</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon">&#129504;</div>
+        <h3>Technology</h3>
+        <p>Validated ML algorithm &amp; EHR-integrated alert</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">&#128202;</div>
+        <h3>Primary Outcome</h3>
+        <p>30-day inpatient mortality</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- BACKGROUND -->
+  <section id="background">
+    <h2>Background &amp; Rationale</h2>
+    <div class="content-box">
+      <p>
+        Intravenous (IV) fluid administration is one of the most common interventions in patients
+        hospitalized with sepsis. Despite decades of research, there remains substantial clinical
+        equipoise regarding which type of crystalloid fluid — <strong>balanced crystalloids</strong>
+        (e.g., lactated Ringer's, PlasmaLyte) or <strong>normal saline (0.9% NaCl)</strong> — should
+        be used for sepsis resuscitation.
+      </p>
+      <p>
+        Large-scale trials such as SMART and SALT-ED have compared these fluids across broad sepsis
+        populations, yielding modest or inconclusive results. However, emerging evidence suggests that
+        the benefit of balanced crystalloids over normal saline may be concentrated in a specific
+        subgroup of patients.
+      </p>
+ 
+      <div class="highlight-box">
+        <p>
+          <strong>Key insight:</strong> A previously identified sepsis <em>subphenotype</em> — designated
+          <strong>Group D</strong> — has been shown to derive a substantial and clinically meaningful
+          mortality benefit from balanced crystalloids compared with normal saline, while other
+          subphenotypes show little to no differential benefit.
+        </p>
+      </div>
+ 
+      <p>
+        The PRECISE trial tests whether prospectively identifying Group D patients using a
+        <strong>validated machine learning algorithm</strong> — and nudging clinicians toward balanced
+        crystalloids via an EHR alert — can reduce 30-day inpatient mortality in these high-benefit patients.
+      </p>
+    </div>
+ 
+    <div class="info-grid">
+      <div class="content-box">
+        <h3>The Precision Medicine Opportunity</h3>
+        <p>
+          Rather than applying a blanket fluid strategy to all sepsis patients, PRECISE operationalizes
+          a <em>precision resuscitation</em> approach: delivering the right fluid to the right patient
+          at the right time using real-time predictive modeling.
+        </p>
+      </div>
+      <div class="content-box">
+        <h3>Why Now?</h3>
+        <p>
+          The ML algorithm relies solely on <strong>routine vital signs</strong> (temperature, heart
+          rate, respiratory rate, blood pressure) — variables available even in low-resource settings —
+          making this approach broadly scalable and internationally relevant.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- STUDY DESIGN -->
+  <section id="design">
+    <h2>Study Design</h2>
+    <div class="content-box">
+      <p>
+        PRECISE is a <strong>parallel-group, multihospital, single-blind, pragmatic randomized
+        clinical trial</strong>. Eligible patients are identified automatically when a clinician
+        orders normal saline in the emergency department (ED) or intensive care unit (ICU) for a
+        patient whose vital signs trigger the ML algorithm for Group D sepsis.
+      </p>
+    </div>
+ 
+    <div class="content-box">
+      <h3>Trial Flow</h3>
+      <div class="flow" style="padding: 10px 0;">
+        <div class="flow-step">
+          <h4>Patient Presents to ED or ICU with Suspected Sepsis</h4>
+          <p>Clinician initiates a normal saline order</p>
+        </div>
+        <div class="flow-arrow">&#8595;</div>
+        <div class="flow-step">
+          <h4>ML Algorithm Runs in Real Time</h4>
+          <p>Identifies patients matching Group D sepsis subphenotype using routine vital signs</p>
+        </div>
+        <div class="flow-arrow">&#8595;</div>
+        <div class="flow-step">
+          <h4>Eligibility Confirmed &amp; Randomization</h4>
+          <p>1:1 allocation to intervention or usual care</p>
+        </div>
+        <div class="flow-arrow">&#8595;</div>
+        <div class="flow-split">
+          <div class="flow-arm intervention">
+            <h4>Intervention Arm</h4>
+            <p>EHR alert appears prompting clinician to switch to balanced crystalloid</p>
+          </div>
+          <div class="flow-arm control">
+            <h4>Control Arm</h4>
+            <p>Usual care — no alert displayed, clinician proceeds with original order</p>
+          </div>
+        </div>
+        <div class="flow-arrow">&#8595;</div>
+        <div class="flow-step">
+          <h4>30-Day Follow-Up</h4>
+          <p>Primary and secondary outcomes assessed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- INTERVENTION -->
+  <section id="intervention">
+    <h2>Intervention</h2>
+    <div class="info-grid">
+      <div class="content-box">
+        <h3>The EHR Alert</h3>
+        <p>
+          For patients randomized to the intervention arm, a <strong>best-practice advisory (BPA)
+          alert</strong> appears within the electronic health record at the point of care.
+        </p>
+        <p>
+          The alert notifies the clinician that the patient has been identified as likely belonging
+          to a subphenotype that benefits from balanced crystalloids, and recommends switching from
+          normal saline to a balanced alternative (e.g., lactated Ringer's solution or PlasmaLyte).
+        </p>
+        <p>
+          Clinicians retain full autonomy — the alert is a <em>nudge</em>, not a mandate.
+        </p>
+      </div>
+      <div class="content-box">
+        <h3>The Machine Learning Algorithm</h3>
+        <p>
+          The prospective phenotyping algorithm was <strong>previously validated</strong> and
+          classifies patients into sepsis subphenotypes (A, B, C, D) based entirely on routine
+          vital signs:
+        </p>
+        <ul style="margin: 10px 0 0 20px; color: #2c3e50;">
+          <li>Temperature</li>
+          <li>Heart rate</li>
+          <li>Respiratory rate</li>
+          <li>Blood pressure</li>
+        </ul>
+        <p style="margin-top: 12px;">
+          Group D patients have the highest predicted mortality benefit from balanced crystalloids
+          versus normal saline, making them the target population for this precision intervention.
+        </p>
+      </div>
+    </div>
+ 
+    <div class="highlight-box">
+      <p>
+        <strong>Pragmatic design:</strong> The intervention is embedded directly into existing
+        clinical workflows via the EHR, minimizing disruption while enabling large-scale enrollment
+        across multiple hospital sites simultaneously.
+      </p>
+    </div>
+  </section>
+ 
+  <!-- OUTCOMES -->
+  <section id="outcomes">
+    <h2>Outcomes</h2>
+ 
+    <div class="outcome-primary">
+      <div class="label">Primary Outcome</div>
+      <h3>30-Day Inpatient Mortality</h3>
+      <p>
+        Death occurring within 30 days of randomization while still admitted as an inpatient.
+        This pragmatic endpoint reflects the clinically meaningful impact of fluid choice in
+        the acute phase of sepsis care.
+      </p>
+    </div>
+ 
+    <h3 style="margin-bottom: 12px; color: var(--navy);">Secondary Outcomes</h3>
+    <div class="secondary-outcomes">
+      <div class="secondary-item">
+        <div class="secondary-icon">&#127973;</div>
+        <p>ICU admission</p>
+      </div>
+      <div class="secondary-item">
+        <div class="secondary-icon">&#128148;</div>
+        <p>In-hospital mortality</p>
+      </div>
+      <div class="secondary-item">
+        <div class="secondary-icon">&#128137;</div>
+        <p>Receipt of vasoactive drugs</p>
+      </div>
+      <div class="secondary-item">
+        <div class="secondary-icon">&#128167;</div>
+        <p>New kidney replacement therapy</p>
+      </div>
+      <div class="secondary-item">
+        <div class="secondary-icon">&#129517;</div>
+        <p>Mechanical ventilation</p>
+      </div>
+    </div>
+    <p style="margin-top: 14px; color: var(--muted); font-size: 0.9rem;">
+      All secondary outcomes are assessed if they occur after randomization and within the 30-day study period.
+    </p>
+  </section>
+ 
+  <!-- ELIGIBILITY -->
+  <section id="eligibility">
+    <h2>Eligibility Criteria</h2>
+    <div class="info-grid">
+      <div class="content-box">
+        <h3>Inclusion Criteria</h3>
+        <ul style="margin-left: 18px; color: #2c3e50;">
+          <li style="margin-bottom: 8px;">Adult patients presenting to the ED or ICU at a participating Emory Healthcare hospital</li>
+          <li style="margin-bottom: 8px;">Clinical suspicion of infection (sepsis suspected)</li>
+          <li style="margin-bottom: 8px;">Clinician initiates an order for normal saline</li>
+          <li style="margin-bottom: 8px;">Prospectively classified as Group D by the ML algorithm based on routine vital signs</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Study Setting</h3>
+        <p>
+          The trial is conducted in the <strong>emergency department (ED)</strong> and
+          <strong>intensive care unit (ICU)</strong> — the two settings where IV fluid orders
+          for sepsis resuscitation are most commonly initiated.
+        </p>
+        <p>
+          Enrollment is automated via EHR integration, enabling real-time identification and
+          randomization without requiring a study coordinator to be physically present at the bedside.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- SITES & TEAM -->
+  <section id="sites">
+    <h2>Study Sites &amp; Institution</h2>
+    <div class="content-box">
+      <h3>Participating Hospitals</h3>
+      <p style="margin-bottom: 16px;">
+        The PRECISE trial is conducted across <strong>6 hospitals</strong> within the
+        <strong>Emory Healthcare system</strong> in Atlanta, Georgia, USA.
+      </p>
+      <div class="tag-list">
+        <span class="tag">Emory University Hospital</span>
+        <span class="tag">Emory University Hospital Midtown</span>
+        <span class="tag">Emory Saint Joseph's Hospital</span>
+        <span class="tag">Emory Decatur Hospital</span>
+        <span class="tag">Emory Hillandale Hospital</span>
+        <span class="tag">Emory Johns Creek Hospital</span>
+      </div>
+    </div>
+ 
+    <div class="content-box">
+      <h3>Significance &amp; Potential Impact</h3>
+      <p>
+        If the precision resuscitation approach proves effective, it could <strong>redefine
+        international standards</strong> for IV fluid resuscitation in sepsis — shifting practice
+        from a one-size-fits-all model to a targeted, data-driven strategy.
+      </p>
+      <p>
+        Because the ML algorithm relies only on vital signs routinely collected in virtually every
+        healthcare setting worldwide, a positive result would have immediate implications for both
+        high-income and low-resource health systems.
+      </p>
+    </div>
+  </section>
+ 
+  <!-- CITATION -->
+  <section id="citation">
+    <h2>Citation &amp; Links</h2>
+    <div class="citation-box">
+      <strong>The Precision Resuscitation With Crystalloids in Sepsis (PRECISE) Trial: A Trial Protocol.</strong>
+      <em>JAMA Network Open.</em> 2024;7(9):e2434197.
+      doi: <a href="https://doi.org/10.1001/jamanetworkopen.2024.34197" target="_blank">10.1001/jamanetworkopen.2024.34197</a>.
+      PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39292459/" target="_blank">39292459</a>.
+      PMCID: PMC11411385.
+    </div>
+ 
+    <div class="link-row">
+      <a class="btn btn-primary" href="https://pubmed.ncbi.nlm.nih.gov/39292459/" target="_blank">
+        &#128196; PubMed
+      </a>
+      <a class="btn btn-outline" href="https://doi.org/10.1001/jamanetworkopen.2024.34197" target="_blank">
+        &#128279; Full Text (DOI)
+      </a>
+      <a class="btn btn-outline" href="https://clinicaltrials.gov/study/NCT06253585" target="_blank">
+        &#9879;&#65039; ClinicalTrials.gov
+      </a>
+    </div>
+ 
+    <p style="margin-top: 24px; font-size: 0.85rem; color: var(--muted);">
+      <strong>Note:</strong> This page describes the published <em>trial protocol</em> (PMID 39292459).
+      Final trial results have not yet been published. This site is for informational purposes only
+      and does not constitute medical advice.
+    </p>
+  </section>
+ 
+</main>
+ 
+<!-- FOOTER -->
+<footer>
+  <p>
+    PRECISE Trial &mdash; Precision Resuscitation With Crystalloids in Sepsis &mdash;
+    <a href="https://pubmed.ncbi.nlm.nih.gov/39292459/" target="_blank">PMID 39292459</a>
+    &nbsp;|&nbsp;
+    <a href="https://clinicaltrials.gov/study/NCT06253585" target="_blank">NCT06253585</a>
+  </p>
+  <p style="margin-top: 8px;">
+    Published in <em>JAMA Network Open</em>, September 2024. For informational purposes only.
+  </p>
+</footer>
+ 
+<script>
+  // Highlight active nav link based on scroll position
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+ 
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+ 
+  sections.forEach(s => observer.observe(s));
+</script>
+ 
+</body>
+</html>
